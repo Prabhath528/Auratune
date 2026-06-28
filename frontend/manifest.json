@@ -1,0 +1,25 @@
+{
+  "name": "Auratune - Weather Music",
+  "short_name": "Auratune",
+  "description": "Stream music that matches the weather outside. Discover creators, build playlists, and listen.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0d0b14",
+  "theme_color": "#8b5cf6",
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

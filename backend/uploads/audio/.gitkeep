@@ -1,0 +1,1 @@
+This folder holds uploaded audio files. They are served ONLY through the authenticated /api/tracks/{id}/stream endpoint, never as static files. Safe to clear.

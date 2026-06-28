@@ -1,0 +1,223 @@
+/* ============================================================
+   Auratune — auth pages (login / signup)
+   ============================================================ */
+
+.auth-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+}
+
+.auth-visual {
+  position: relative;
+  background: var(--gradient-hero);
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+.auth-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.35), transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(76, 42, 143, 0.45), transparent 50%);
+}
+.auth-visual-content {
+  position: relative;
+  z-index: 2;
+  max-width: 460px;
+}
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 56px;
+}
+.auth-brand .brand-mark {
+  width: 34px;
+  height: 34px;
+}
+.auth-brand .brand-name {
+  font-size: 19px;
+}
+.auth-visual h1 {
+  font-size: 42px;
+  line-height: 1.12;
+  margin-bottom: 18px;
+}
+.auth-visual p {
+  color: var(--color-text-muted);
+  font-size: 15px;
+  max-width: 360px;
+  line-height: 1.5;
+}
+.auth-visual .mood-strip {
+  display: flex;
+  gap: 10px;
+  margin-top: 40px;
+}
+.mood-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-pill);
+  padding: 7px 13px;
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+}
+
+.auth-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: var(--color-bg);
+}
+.auth-form-card {
+  width: 100%;
+  max-width: 380px;
+}
+.auth-form-card h2 {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+.auth-form-card .subtitle {
+  color: var(--color-text-muted);
+  font-size: 13.5px;
+  margin-bottom: 26px;
+}
+
+.oauth-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.oauth-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-card);
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 500;
+}
+.oauth-btn:hover {
+  border-color: var(--color-primary);
+}
+.oauth-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-text-faint);
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.checkbox-row input {
+  margin-top: 3px;
+  accent-color: var(--color-primary);
+}
+.checkbox-row label {
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+.checkbox-row a {
+  color: var(--color-primary-light);
+  font-weight: 500;
+}
+
+.form-footer {
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+  margin-top: 18px;
+}
+.form-footer a {
+  color: var(--color-primary-light);
+  font-weight: 600;
+}
+
+.form-error {
+  background: rgba(242, 85, 85, 0.1);
+  border: 1px solid rgba(242, 85, 85, 0.35);
+  color: #ffb4b4;
+  font-size: 13px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+  display: none;
+}
+.form-error.visible {
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+  }
+  .auth-visual {
+    display: none;
+  }
+  .auth-form-side {
+    padding: 28px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-form-side {
+    padding: 20px 16px;
+  }
+  .auth-form-side h1 {
+    font-size: 24px;
+  }
+  .auth-form-side p {
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+  .field input {
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+  .btn {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+  .auth-footer {
+    font-size: 13px;
+  }
+}

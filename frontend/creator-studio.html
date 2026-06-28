@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creator Studio — Auratune</title>
+<meta name="theme-color" content="#8b5cf6">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/assets/icons/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+
+<div class="studio-shell">
+
+  <aside class="studio-sidebar">
+    <a href="index.html" class="back-link" id="back-link"></a>
+
+    <div class="studio-channel">
+      <div class="avatar" id="studio-avatar" data-user-avatar></div>
+      <div>
+        <div class="name" id="studio-channel-name">Your channel</div>
+        <div class="label">Creator</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#stats" class="nav-link">Dashboard</a>
+      <a href="#upload" class="nav-link">Upload</a>
+      <a href="#tracks" class="nav-link">My tracks</a>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+    <a href="#" class="nav-link" data-logout id="studio-logout"></a>
+  </aside>
+
+  <main class="studio-main">
+
+    <!-- Shown only if the logged-in user hasn't become a creator yet -->
+    <div class="empty-state" id="not-creator-gate" style="display:none;">
+      <h3>You're not a creator yet</h3>
+      <p>Set up a channel from your profile page to start uploading tracks.</p>
+      <a href="index.html" class="btn btn-primary">Go set up a channel</a>
+    </div>
+
+    <div id="studio-content" style="display:none;">
+      <div class="studio-header">
+        <div>
+          <h1>Creator Studio</h1>
+          <p>Upload tracks, tag them by weather, and manage your channel.</p>
+        </div>
+      </div>
+
+      <div class="stat-row" id="stats">
+        <div class="stat-card">
+          <div class="value" id="stat-track-count">0</div>
+          <div class="label">Tracks uploaded</div>
+        </div>
+        <div class="stat-card">
+          <div class="value" id="stat-total-plays">0</div>
+          <div class="label">Total plays</div>
+        </div>
+        <div class="stat-card">
+          <div class="value" id="stat-channel-name">—</div>
+          <div class="label">Channel name</div>
+        </div>
+      </div>
+
+      <div class="upload-card" id="upload">
+        <h3>Upload a new track</h3>
+        <form id="upload-form">
+          <div class="upload-grid">
+            <div class="field full">
+              <label>Title</label>
+              <input type="text" id="upload-title" required maxlength="200" placeholder="Track title">
+            </div>
+            <div class="field full">
+              <label>Description</label>
+              <textarea id="upload-description" maxlength="1000" placeholder="What's this track about?"></textarea>
+            </div>
+            <div class="field">
+              <label>Weather type</label>
+              <select id="upload-weather">
+                <option value="any">🎵 Any weather</option>
+                <option value="sunny">☀️ Sunny</option>
+                <option value="cloudy">☁️ Cloudy</option>
+                <option value="rainy">🌧️ Rainy</option>
+                <option value="snowy">❄️ Snowy</option>
+                <option value="stormy">⛈️ Stormy</option>
+                <option value="clear_night">🌙 Clear night</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Tags (press Enter to add)</label>
+              <div class="tag-input-wrap" id="tag-input-wrap">
+                <input type="text" id="tag-input" placeholder="chill, acoustic...">
+              </div>
+            </div>
+            <div class="field full">
+              <label>Audio file (mp3, wav, ogg, or m4a)</label>
+              <div class="file-drop" id="audio-drop">
+                <input type="file" id="upload-audio" accept=".mp3,.wav,.ogg,.m4a,audio/*" required>
+                <div id="audio-drop-icon"></div>
+                <p>Click to choose an audio file</p>
+                <div class="filename" id="audio-filename"></div>
+              </div>
+            </div>
+            <div class="field full">
+              <label>Thumbnail image (optional)</label>
+              <div class="file-drop" id="thumb-drop">
+                <input type="file" id="upload-thumbnail" accept="image/*">
+                <div id="thumb-drop-icon"></div>
+                <p>Click to choose a cover image</p>
+                <div class="filename" id="thumb-filename"></div>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="upload-submit" style="margin-top:18px;">Upload track</button>
+        </form>
+      </div>
+
+      <div id="tracks">
+        <div class="section-head">
+          <h2>Your tracks</h2>
+        </div>
+        <table class="studio-table">
+          <thead>
+            <tr>
+              <th>Track</th>
+              <th>Weather</th>
+              <th>Plays</th>
+              <th>Uploaded</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="studio-tracks-body"></tbody>
+        </table>
+        <div id="studio-tracks-empty" style="display:none;" class="empty-state">
+          <h3>No tracks yet</h3>
+          <p>Upload your first track above to see it here.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<audio id="preview-audio" preload="none"></audio>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/pwa.js"></script>
+<script src="js/creator-studio.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("back-link").innerHTML = `${ICONS.back} <span>Back to Auratune</span>`;
+    document.getElementById("studio-logout").innerHTML = `${ICONS.back} <span>Log out</span>`;
+    document.getElementById("audio-drop-icon").innerHTML = ICONS.upload;
+    document.getElementById("thumb-drop-icon").innerHTML = ICONS.upload;
+  });
+</script>
+</body>
+</html>
